@@ -4,9 +4,10 @@ theme:
   name: material
   language: zh
   features:
-    - navigation.tabs
-    - search.suggest
-    - content.code.copy
+    - navigation.tabs        # 顶部一级分类标签
+    - navigation.indexes     # 允许文件夹自带索引页
+    - search.suggest         # 搜索自动补全
+    - content.code.copy      # 代码块一键复制
 
 markdown_extensions:
   - pymdownx.arithmatex:
