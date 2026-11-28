@@ -1,0 +1,1087 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://luoxin0571.github.io/5g-notes/01-NR-Fundamental/bwp/">
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../numerology_scs/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>[NR Fundamental] BWP (Bandwidth Part) 扫盲速查卡（3GPP 权威核验版） - 5G 协议学习笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#nr-fundamental-bwp-bandwidth-part-3gpp" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="5G 协议学习笔记" class="md-header__button md-logo" aria-label="5G 协议学习笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            5G 协议学习笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              [NR Fundamental] BWP (Bandwidth Part) 扫盲速查卡（3GPP 权威核验版）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  5G 协议学习笔记
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  01 NR Fundamental
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="5G 协议学习笔记" class="md-nav__button md-logo" aria-label="5G 协议学习笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    5G 协议学习笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5G 协议学习笔记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 NR Fundamental
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    01 NR Fundamental
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [NR Fundamental] BWP (Bandwidth Part) 扫盲速查卡（3GPP 权威核验版）
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [NR Fundamental] BWP (Bandwidth Part) 扫盲速查卡（3GPP 权威核验版）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 核心速查卡片
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 核心速查卡片">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-q15g-bwp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Q1：5G 为什么要引入 BWP（带宽部分）设计？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-q2-100mhz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Q2：没流量时手机一直挂在 100MHz 宽带上为什么照样费电？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-q3-bwp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Q3：手机如何在不同 BWP 之间做到毫秒级无感切换？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-q4bwp-scs-prb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Q4：BWP 跟 SCS（子载波间隔）及最大 PRB 数量有什么硬约束？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-q5-prb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Q5：网优报表里的 PRB 到底是怎么换算成实际网速的？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-3gpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 工作/排障实战速记（区分 3GPP 标准与设备商实现）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 工作/排障实战速记（区分 3GPP 标准与设备商实现）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-bwp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 BWP 定时器调优与“失步自愈保险丝”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-prb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 PRB 速率心算标尺与低速率排障三板斧
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-3gpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 3GPP 标准出处速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 明日关联扫盲推荐
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-3gpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 附：本次 3GPP 协议核验修订记录（对比原版文档）
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numerology_scs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerology scs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource_terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource terminology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 核心速查卡片
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 核心速查卡片">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-q15g-bwp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Q1：5G 为什么要引入 BWP（带宽部分）设计？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-q2-100mhz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Q2：没流量时手机一直挂在 100MHz 宽带上为什么照样费电？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-q3-bwp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Q3：手机如何在不同 BWP 之间做到毫秒级无感切换？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-q4bwp-scs-prb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Q4：BWP 跟 SCS（子载波间隔）及最大 PRB 数量有什么硬约束？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-q5-prb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Q5：网优报表里的 PRB 到底是怎么换算成实际网速的？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-3gpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 工作/排障实战速记（区分 3GPP 标准与设备商实现）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 工作/排障实战速记（区分 3GPP 标准与设备商实现）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-bwp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 BWP 定时器调优与“失步自愈保险丝”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-prb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 PRB 速率心算标尺与低速率排障三板斧
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-3gpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 3GPP 标准出处速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 明日关联扫盲推荐
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-3gpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 附：本次 3GPP 协议核验修订记录（对比原版文档）
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="nr-fundamental-bwp-bandwidth-part-3gpp">[NR Fundamental] BWP (Bandwidth Part) 扫盲速查卡（3GPP 权威核验版）</h1>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>文档状态</strong></td>
+<td>3GPP 权威核验版 (已完成)</td>
+</tr>
+<tr>
+<td><strong>编写团队</strong></td>
+<td>5G 技术标准研究组</td>
+</tr>
+<tr>
+<td><strong>核验日期</strong></td>
+<td>2026年5月13日</td>
+</tr>
+<tr>
+<td><strong>协议版本</strong></td>
+<td>v1.0 (基于 R15/R16/R17 协议核验)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">1. 核心速查卡片</h2>
+<blockquote>
+<p><strong>一句话本质</strong>：把百兆大频谱按需切块（<strong>BWP</strong>），一对一绑定专属快慢节奏（<strong>SCS</strong>），再以 12 子载波标准托盘（<strong>PRB</strong>）为单位动态收发与测算网速。</p>
+<p><strong>核心神比喻回顾</strong>：5G 百兆大频谱就像一座超级快递分拣站：</p>
+<ul>
+<li>
+<p><strong>BWP</strong> 是按需切换的“宽窄传送带工位”（没活儿时盯窄工位省电，来大件秒切宽工位狂飙）；</p>
+</li>
+<li>
+<p><strong>SCS</strong> 是传送带表面的“凹槽宽窄与车速”（窄槽慢稳抗远端回声、宽槽极速低时延，同一条 BWP 工位只能铺同一种凹槽）；</p>
+</li>
+<li>
+<p><strong>PRB</strong> 则是把 12 条相邻凹槽钉死在一起的“标准批发木托盘”，手机的实际网速取决于每秒抢到多少个托盘、每个盒子塞多满（<strong>MCS</strong>）以及空中叠了几层立体传送带（<strong>MIMO 层数</strong>）。</p>
+</li>
+</ul>
+</blockquote>
+<h3 id="11-q15g-bwp">1.1 Q1：5G 为什么要引入 BWP（带宽部分）设计？</h3>
+<p>依据 <strong>3GPP TS 38.300（第 6.10 节）</strong>，BWP 一举解决四大核心痛点：</p>
+<ol>
+<li>
+<p><strong>终端省电</strong>：Bandwidth Adaptation（带宽自适应），避免小流量时全带宽空转；</p>
+</li>
+<li>
+<p><strong>低成本终端接入大载波</strong>：如 R17 RedCap 仅支持 20MHz 带宽，也能无缝驻留 100MHz 大小区；</p>
+</li>
+<li>
+<p><strong>多业务 Numerology 灵活适配</strong>：通过切换 BWP 切换不同 SCS，兼顾 eMBB 与 URLLC；</p>
+</li>
+<li>
+<p><strong>频谱前向兼容</strong>：可在载波空白频段演进新特性而不干扰存量终端。</p>
+</li>
+</ol>
+<h3 id="12-q2-100mhz">1.2 Q2：没流量时手机一直挂在 100MHz 宽带上为什么照样费电？</h3>
+<p>即使零业务下载，驻留在宽带 Active BWP 上仍会迫使基带与射频硬件持续高负荷运转：</p>
+<ul>
+<li>
+<p>射频前端与高速 ADC 按大带宽高采样率持续工作；</p>
+</li>
+<li>
+<p>按周期在宽带 CORESET 上监听并盲检 PDCCH 控制信道（拆盲盒）；</p>
+</li>
+<li>
+<p>执行大带宽 CSI-RS 信道质量测量与上报。</p>
+</li>
+</ul>
+<h3 id="13-q3-bwp">1.3 Q3：手机如何在不同 BWP 之间做到毫秒级无感切换？</h3>
+<p>依靠 3GPP 标准规定的四步闭环机制：</p>
+<ol>
+<li>
+<p><strong>RRC 提前预配（TS 38.331）</strong>：
+   单服务小区上下行各最多可预配 4 个专用（Dedicated）BWP（<code>maxNrofBWPs = 4</code>，编号 <code>1~4</code>），加上小区级的 Initial BWP（编号 <code>0</code>），单方向最多共存 <strong>5 套</strong> BWP 方案；同一时刻单服务小区单方向仅激活 1 个 Active BWP（配置 SUL 补充上行时，NUL 与 SUL 可各有 1 个激活上行 BWP）。</p>
+</li>
+<li>
+<p><strong>DCI 极短编号动态触发（TS 38.212）</strong>：
+   仅非回退格式 <code>DCI format 0_1 / 1_1</code>（及 R16 新增的 <code>0_2 / 1_2</code>）携带 <code>0~2</code> 比特 <code>Bandwidth part indicator</code> 字段实现动态秒切并同时调度数据（注：回退格式 <code>DCI 0_0 / 1_0</code> 不含该字段；当配满 4 个专用 BWP 时固定占 2 比特，寻址专用 BWP <code>1~4</code>）。</p>
+</li>
+<li>
+<p><strong>不活跃定时器自动回退（TS 38.321）</strong>：
+   <code>bwp-InactivityTimer</code> 仅针对下行 Active DL BWP 计时，超时无调度后自动退回窄带 <code>defaultDownlinkBWP</code>（若未配置 Default BWP 则退回 <code>initialDownlinkBWP</code>）；在 <strong>TDD（非成对频谱）</strong> 下，上下行同编号 BWP 联动同步切换。</p>
+</li>
+<li>
+<p><strong>标准切换时延窗口避让（TS 38.133 &amp; TS 38.213）</strong>：
+   3GPP 按终端射频调谐能力定义了 <strong>Type 1（快速）</strong> 与 <strong>Type 2（常规）</strong> 两档 DCI 切换时延上限——在主流 30kHz SCS 下，Type 1 为 2 个时隙（<code>1 ms</code>），Type 2 为 5 个时隙（<code>2.5 ms</code>）（15kHz 下分别为 <code>1ms / 3ms</code>；60kHz 与 120kHz 下分别为 <code>0.75ms / 2.25ms</code>）。在此标准切换时延窗口内，手机无需在源/目标 BWP 收发信号，基站调度器主动留白避让，实现 <strong>0 丢包</strong> 平滑过渡。</p>
+</li>
+</ol>
+<h3 id="14-q4bwp-scs-prb">1.4 Q4：BWP 跟 SCS（子载波间隔）及最大 PRB 数量有什么硬约束？</h3>
+<ul>
+<li>
+<p><strong>一对一强绑定</strong>：每个 BWP 配置中必须指定唯一的 <code>subcarrierSpacing</code> 和 <code>cyclicPrefix</code>，切换 BWP 即可同步切换时延挡位；</p>
+</li>
+<li>
+<p><strong>275 PRB 硬上限（TS 38.211）</strong>：3GPP 协议明确规定单个载波资源网格及单个 BWP 的最大宽度严格为 <strong>275 个 PRB</strong>。因此在 FR1 100MHz 大带宽下，15kHz SCS 无法撑满全带宽（15kHz 最大仅支持 50MHz = 270 PRB），必须采用 <strong>30kHz SCS</strong>（TS 38.104 规定为 <strong>273 个 PRB</strong>）或 <strong>60kHz SCS</strong>（135 个 PRB）；</p>
+</li>
+<li>
+<p><strong>多 SCS 频分复用保护带区分</strong>：单终端同一时刻仅激活 1 个 BWP（时分切换），而当基站侧在同一载波同一时刻给不同终端频分复用（FDM）不同 SCS 的 BWP 时，工程实现上需在不同 SCS 交界处预留保护 RB 以消除非正交子载波间串扰（ICI）。</p>
+</li>
+</ul>
+<h3 id="15-q5-prb">1.5 Q5：网优报表里的 PRB 到底是怎么换算成实际网速的？</h3>
+<p>依据 <strong>TS 38.211</strong>，频域上 1 个 PRB 永远固定包含 <strong>12 个连续子载波</strong>（与 SCS 无关，但带宽随 SCS 翻倍，如 30kHz 下 <span class="arithmatex">\(1\text{ PRB} = 360\text{ kHz}\)</span>​）；根据 <strong>TS 38.306</strong> 速率公式，实际网速计算逻辑如下：
+$$
+\begin{aligned}
+\text{实际网速 (bps)} &amp;= \text{调度 PRB 数量} \times 12\text{ (子载波/PRB)} \
+&amp;\quad \times \text{调制编码效率 (bit/符号，由 MCS 决定)} \
+&amp;\quad \times \text{每秒 OFDM 符号数} \times \text{TDD 下行符号有效占比} \
+&amp;\quad \times \text{MIMO 空间复用流数 (Layers)} \
+&amp;\quad \times (1 - \text{控制与参考信号开销})
+\end{aligned}
+$$</p>
+<h2 id="2-3gpp">2. 工作/排障实战速记（区分 3GPP 标准与设备商实现）</h2>
+<h3 id="21-bwp">2.1 BWP 定时器调优与“失步自愈保险丝”</h3>
+<ul>
+<li>
+<p><strong>标准机制（TS 38.321）</strong>：当空口恶劣导致手机漏检了基站下发的 BWP 切换 DCI（基站以为手机去了新 BWP，手机还留在宽带旧 BWP 傻等，发生“端网 BWP 状态失步”）时，<code>bwp-InactivityTimer</code> 超时可强制手机自动退回 <code>Default / Initial BWP</code>，基站监测到无响应后也会在默认/初始 BWP 重新寻呼调度，充当防掉线的“自愈保险丝”。</p>
+</li>
+<li>
+<p><strong>设备商工程调优</strong>：何时触发宽窄带 BWP 切换（基于业务缓存 BO 门限或吞吐率门限）属于基站侧 RRM 私有算法。现网中 <code>bwp-InactivityTimer</code> 设太短（如几毫秒）会导致突发业务频繁切 BWP 引发调度留白损耗与 PDCCH 开销激增；设太长则削弱终端省电收益。</p>
+</li>
+</ul>
+<h3 id="22-prb">2.2 PRB 速率心算标尺与低速率排障三板斧</h3>
+<ul>
+<li>
+<p><strong>心算标尺</strong>：国内主流 100MHz TDD（30kHz SCS = 273 PRB，典型 DDDSU 时隙配比约 74% 下行占比，4 流 MIMO，256QAM），按 <code>TS 38.306</code> 折算极好点理论单 PRB 下行峰值约 <strong>5.5 \~ 6.3 Mbps</strong>（整小区峰值约 <strong>1.5 \~ 1.7 Gbps</strong>）；现网普通室外中点经验值约 <strong>2 \~ 3 Mbps / PRB</strong>。</p>
+</li>
+<li>
+<p><strong>排障三板斧</strong>：</p>
+</li>
+<li>
+<p><strong>小区级 PRB 利用率 &gt;85%</strong> <span class="arithmatex">\(\rightarrow\)</span> 查小区容量拥塞与负载均衡；</p>
+</li>
+<li>
+<p><strong>小区很空但单用户分到的 PRB 极少</strong> <span class="arithmatex">\(\rightarrow\)</span> 查测试服务器/TCP 窗口喂水不足（来水不够），或核查 RRC/DCI 信令确认终端是否卡在窄带 Initial/RedCap BWP 未切至 273 PRB 全带宽 BWP；</p>
+</li>
+<li>
+<p><strong>273 PRB 给满仍跑不快</strong> <span class="arithmatex">\(\rightarrow\)</span> 重点排查高干扰导致低 SINR / 低 MCS（高冗余纠错码率）或遮挡导致 MIMO 掉流（Rank 从 4 跌至 1\~2）。</p>
+</li>
+</ul>
+<h2 id="3-3gpp">3. 3GPP 标准出处速查</h2>
+<table>
+<thead>
+<tr>
+<th>规范编号</th>
+<th>核心核验章节与协议定位</th>
+<th>官方文档参考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3GPP TS 38.300</strong></td>
+<td><strong>Clause 6.10</strong>：5G NR 总体架构与 BWP（Bandwidth Adaptation）总体机制定义</td>
+<td>ETSI / 3GPP 官网检索</td>
+</tr>
+<tr>
+<td><strong>3GPP TS 38.211</strong></td>
+<td><strong>Clause 4.4.2 &amp; 4.4.5</strong>：PRB（12 子载波）定义及单载波/单 BWP 最大 275 PRB 硬上限规定</td>
+<td>ETSI / 3GPP 官网检索</td>
+</tr>
+<tr>
+<td><strong>3GPP TS 38.331</strong></td>
+<td><strong>Clause 6.3.2</strong>：BWP、<code>ServingCellConfig</code> IE 结构、<code>maxNrofBWPs = 4</code>（专用 BWP 上限）配置规范</td>
+<td>ETSI / 3GPP 官网检索</td>
+</tr>
+<tr>
+<td><strong>3GPP TS 38.212</strong></td>
+<td><strong>Clause 7.3.1</strong>：DCI format <code>0_1 / 1_1 / 0_2 / 1_2</code> 中 Bandwidth part indicator（0\~2 bit）编码规范</td>
+<td>ETSI / 3GPP 官网检索</td>
+</tr>
+<tr>
+<td><strong>3GPP TS 38.213</strong></td>
+<td><strong>Clause 12</strong>：物理层 BWP 激活/去激活控制过程与切换期间收发行为规定</td>
+<td>ETSI / 3GPP 官网检索</td>
+</tr>
+<tr>
+<td><strong>3GPP TS 38.133</strong></td>
+<td><strong>Clause 8.6.2 (Table 8.6.2-1)</strong>：RRM BWP 切换时延要求（Type 1 / Type 2 各 SCS 时隙上限）</td>
+<td>ETSI / 3GPP 官网检索</td>
+</tr>
+<tr>
+<td><strong>3GPP TS 38.104</strong></td>
+<td><strong>Clause 5.3.2 &amp; 5.3.3</strong>：基站信道带宽最大传输 RB 配置表（100MHz @ 30kHz = 273 PRB）及保护带</td>
+<td>ETSI / 3GPP 官网检索</td>
+</tr>
+<tr>
+<td><strong>3GPP TS 38.306</strong></td>
+<td><strong>Clause 4.1.2</strong>：NR 终端无线接入能力与理论峰值吞吐率官方测算公式</td>
+<td>ETSI / 3GPP 官网检索</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 明日关联扫盲推荐</h2>
+<ul>
+<li>
+<p><strong>MCS &amp; CQI（调制编码策略与信道质量指示）</strong>：揭秘手机怎么给无线路况“打分”，决定每个 PRB 托盘里装的是高阶纯干货（256QAM/1024QAM）还是防撞泡沫（QPSK）。</p>
+</li>
+<li>
+<p><strong>MIMO &amp; Rank（多天线空间复用与传输流数）</strong>：搞懂 5G 如何在同一份 273 PRB 频谱上凭空架起“4 层立体传送带”，让单用户网速成倍跃升。</p>
+</li>
+</ul>
+<h2 id="5-3gpp">5. 附：本次 3GPP 协议核验修订记录（对比原版文档）</h2>
+<ol>
+<li>
+<p><strong>修正 BWP 数量上限表述</strong>：原版仅写“最多存 4 套方案”，核验 <code>TS 38.331</code> 后明确为专用 BWP 最多 4 个 + Initial BWP 1 个 = 单向最多共存 <strong>5 个</strong> BWP。</p>
+</li>
+<li>
+<p><strong>细化 DCI 格式约束</strong>：补充说明仅非回退 DCI（<code>0_1/1_1/0_2/1_2</code>）含 0\~2 比特 BWP 指示器，回退 DCI（<code>0_0/1_0</code>）不支持触发切换。</p>
+</li>
+<li>
+<p><strong>修正切换时延与留白量级</strong>：原版笼统写“1\~2ms 秒切”和“微秒留白”，核验 <code>TS 38.133</code> Table 8.6.2-1 后更新为 Type 1 / Type 2 分档时隙标准（如 30kHz 下 Type 1 为 2 slots = 1ms，Type 2 为 5 slots = 2.5ms），且留白保护窗口为时隙级（0.75ms\~3ms）而非单纯微秒级。</p>
+</li>
+<li>
+<p><strong>精确 275 PRB 上限与保护带场景</strong>：将“约 275 个 PRB”修正为协议硬上限精确 <strong>275 个 PRB</strong>；区分单用户时分切换 BWP 与基站侧多用户不同 SCS 频分复用（FDM）预留保护带的工程实现边界。</p>
+</li>
+<li>
+<p><strong>补齐定时器方向性与 3GPP 出处</strong>：明确 <code>bwp-InactivityTimer</code> 仅针对下行计时（TDD 下联动切换上下行），并新增完整 3GPP 规范编号与参考说明。</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
