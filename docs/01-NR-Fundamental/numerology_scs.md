@@ -1,4 +1,4 @@
-## 📂 [NR Fundamental] Numerology、SCS 与频域资源积木全景（参数集、子载波间隔、CP、RE/RB/CRB/PRB/BWP） 深度复盘与速查笔记
+## [NR Fundamental] Numerology、SCS 与频域资源积木全景（参数集、子载波间隔、CP、RE/RB/CRB/PRB/BWP） 深度复盘与速查笔记
 
 ### 一、⚡ 核心知识点精简速查（快速回顾区）
 
